@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of Internship - DI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e1a;
+            --secondary-dark: #121829;
+            --accent-blue: #1e3a5f;
+            --light-blue: #3498db;
+            --glass-bg: rgba(30, 58, 95, 0.15);
+            --glass-border: rgba(52, 152, 219, 0.3);
+            --text-primary: #e8f4fc;
+            --text-secondary: #a8c5d9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--primary-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text-primary);
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(30, 58, 95, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(52, 152, 219, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(10, 14, 26, 0.8) 0%, transparent 70%);
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(30, 58, 95, 0.2));
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape:nth-child(1) { width: 300px; height: 300px; top: 10%; left: 10%; animation-delay: 0s; }
+        .shape:nth-child(2) { width: 200px; height: 200px; top: 60%; left: 70%; animation-delay: -5s; }
+        .shape:nth-child(3) { width: 150px; height: 150px; top: 30%; left: 80%; animation-delay: -10s; }
+        .shape:nth-child(4) { width: 250px; height: 250px; top: 70%; left: 20%; animation-delay: -15s; }
+        .shape:nth-child(5) { width: 180px; height: 180px; top: 50%; left: 50%; animation-delay: -7s; }
+        .shape:nth-child(6) { width: 120px; height: 120px; top: 15%; left: 60%; animation-delay: -3s; }
+        .shape:nth-child(7) { width: 220px; height: 220px; top: 80%; left: 40%; animation-delay: -12s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.3; }
+            25% { transform: translate(30px, -30px) rotate(90deg); opacity: 0.5; }
+            50% { transform: translate(-20px, 20px) rotate(180deg); opacity: 0.3; }
+            75% { transform: translate(-30px, -20px) rotate(270deg); opacity: 0.5; }
+        }
+
+        .grid-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(52, 152, 219, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(52, 152, 219, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border);
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(30, 58, 95, 0.2);
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--light-blue);
+            border-radius: 3px;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-logo {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, var(--light-blue), var(--accent-blue));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.3);
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 10px 30px rgba(52, 152, 219, 0.3); transform: scale(1); }
+            50% { box-shadow: 0 15px 40px rgba(52, 152, 219, 0.5); transform: scale(1.02); }
+        }
+
+        .sidebar-logo svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+        }
+
+        .sidebar-title {
+            font-size: 16px;
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-subtitle {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-section {
+            margin-bottom: 15px;
+        }
+
+        .nav-section-title {
+            padding: 12px 20px;
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(52, 152, 219, 0.15), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item:hover::before {
+            transform: translateX(0);
+        }
+
+        .nav-item:hover {
+            color: var(--text-primary);
+            border-left-color: var(--light-blue);
+        }
+
+        .nav-item.active {
+            color: var(--light-blue);
+            border-left-color: var(--light-blue);
+            background: rgba(52, 152, 219, 0.15);
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            fill: currentColor;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item:hover svg {
+            transform: scale(1.15);
+        }
+
+        .nav-item span {
+            position: relative;
+            z-index: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .voice-indicator {
+            width: 8px;
+            height: 8px;
+            background: #43b581;
+            border-radius: 50%;
+            margin-left: auto;
+            animation: voicePulse 2s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes voicePulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(67, 181, 129, 0.4); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 5px rgba(67, 181, 129, 0); }
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 300px;
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 35px;
+            margin-bottom: 30px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 80px rgba(52, 152, 219, 0.2);
+            border-color: rgba(52, 152, 219, 0.5);
+        }
+
+        .header-section {
+            text-align: center;
+            padding: 60px 40px;
+            position: relative;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(30, 58, 95, 0.3));
+            padding: 12px 28px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            border: 1px solid var(--glass-border);
+            animation: badgeFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .header-badge svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--light-blue);
+        }
+
+        .header-badge span {
+            font-size: 13px;
+            color: var(--light-blue);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        .main-title {
+            font-size: 52px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, var(--light-blue), #a8c5d9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(52, 152, 219, 0.3)); }
+            50% { filter: drop-shadow(0 0 40px rgba(52, 152, 219, 0.6)); }
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 26px;
+            color: var(--text-primary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--light-blue);
+        }
+
+        .section-title .emoji {
+            font-size: 28px;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: rgba(30, 58, 95, 0.25);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            background: rgba(52, 152, 219, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(52, 152, 219, 0.15);
+        }
+
+        .info-card-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--light-blue), var(--accent-blue));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        .info-card-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        .info-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .info-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .styled-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .styled-list li {
+            padding: 18px 22px;
+            background: rgba(30, 58, 95, 0.25);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--light-blue);
+        }
+
+        .styled-list li:hover {
+            background: rgba(52, 152, 219, 0.15);
+            transform: translateX(8px);
+        }
+
+        .styled-list li .icon {
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .styled-list li .text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .copy-block {
+            background: rgba(10, 14, 26, 0.7);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 22px;
+            padding-right: 120px;
+            margin: 18px 0;
+            position: relative;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-break: break-word;
+            transition: all 0.3s ease;
+        }
+
+        .copy-block:hover {
+            border-color: var(--light-blue);
+            box-shadow: 0 5px 30px rgba(52, 152, 219, 0.15);
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, var(--light-blue), var(--accent-blue));
+            border: none;
+            border-radius: 10px;
+            padding: 10px 18px;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        }
+
+        .copy-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: white;
+        }
+
+        .copy-btn.copied {
+            background: linear-gradient(135deg, #43b581, #3ca374);
+        }
+
+        .styled-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--light-blue);
+            text-decoration: none;
+            padding: 12px 20px;
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            margin: 8px 5px 8px 0;
+        }
+
+        .styled-link:hover {
+            background: rgba(52, 152, 219, 0.25);
+            border-color: var(--light-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.25);
+        }
+
+        .styled-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .question-block {
+            background: rgba(30, 58, 95, 0.25);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .question-block:hover {
+            background: rgba(52, 152, 219, 0.12);
+            border-color: rgba(52, 152, 219, 0.5);
+            transform: translateX(5px);
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--light-blue), var(--accent-blue));
+            border-radius: 50%;
+            font-size: 13px;
+            font-weight: bold;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+
+        .question-text {
+            font-size: 15px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .answer-text {
+            font-size: 14px;
+            color: var(--light-blue);
+            padding-left: 44px;
+            font-style: italic;
+            background: rgba(52, 152, 219, 0.1);
+            padding: 10px 15px 10px 44px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .conditions-box {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.12), rgba(30, 58, 95, 0.25));
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 28px;
+            margin-top: 25px;
+        }
+
+        .conditions-box h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .condition-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(52, 152, 219, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .condition-item:hover {
+            padding-left: 10px;
+        }
+
+        .condition-item:last-child {
+            border-bottom: none;
+        }
+
+        .condition-item .emoji {
+            font-size: 22px;
+        }
+
+        .condition-item .text {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .points-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 12px;
+        }
+
+        .points-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: rgba(30, 58, 95, 0.25);
+            border-radius: 12px;
+            border-left: 4px solid var(--light-blue);
+            transition: all 0.3s ease;
+        }
+
+        .points-item:hover {
+            background: rgba(52, 152, 219, 0.15);
+            transform: translateX(5px);
+        }
+
+        .points-item .activity {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .points-item .points {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--light-blue);
+            background: rgba(52, 152, 219, 0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 200;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-toggle:hover {
+            background: rgba(52, 152, 219, 0.2);
+        }
+
+        .mobile-toggle svg {
+            width: 26px;
+            height: 26px;
+            fill: var(--text-primary);
+        }
+
+        .warning-box {
+            background: rgba(231, 76, 60, 0.12);
+            border: 1px solid rgba(231, 76, 60, 0.35);
+            border-radius: 14px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        .warning-box h4 {
+            color: #e74c3c;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .success-box {
+            background: rgba(67, 181, 129, 0.12);
+            border: 1px solid rgba(67, 181, 129, 0.35);
+            border-radius: 14px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        .success-box h4 {
+            color: #43b581;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .info-box {
+            background: rgba(241, 196, 15, 0.12);
+            border: 1px solid rgba(241, 196, 15, 0.35);
+            border-radius: 14px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        .info-box h4 {
+            color: #f1c40f;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+            margin: 35px 0;
+        }
+
+        .news-empty {
+            text-align: center;
+            padding: 70px 40px;
+            color: var(--text-secondary);
+        }
+
+        .news-empty svg {
+            width: 90px;
+            height: 90px;
+            fill: var(--text-secondary);
+            opacity: 0.4;
+            margin-bottom: 25px;
+        }
+
+        .dresscode-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(85, 85, 85, 0.3), rgba(51, 51, 51, 0.3));
+            padding: 18px 28px;
+            border-radius: 14px;
+            margin-top: 20px;
+            font-size: 15px;
+            border-left: 5px solid var(--light-blue);
+        }
+
+        .dresscode-badge strong {
+            color: var(--light-blue);
+        }
+
+        .rank-section {
+            background: rgba(30, 58, 95, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .rank-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .rank-badge {
+            background: linear-gradient(135deg, var(--light-blue), var(--accent-blue));
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .rank-points {
+            color: var(--light-blue);
+            font-weight: 600;
+        }
+
+        .image-placeholder {
+            background: rgba(30, 58, 95, 0.3);
+            border: 2px dashed var(--glass-border);
+            border-radius: 16px;
+            padding: 45px;
+            text-align: center;
+            margin: 22px 0;
+            transition: all 0.3s ease;
+        }
+
+        .image-placeholder:hover {
+            border-color: var(--light-blue);
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        .image-placeholder svg {
+            width: 70px;
+            height: 70px;
+            fill: var(--text-secondary);
+            margin-bottom: 18px;
+            opacity: 0.6;
+        }
+
+        .image-placeholder p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .image-placeholder a {
+            color: var(--light-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .image-placeholder a:hover {
+            text-decoration: underline;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #43b581, #3ca374);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 15px 50px rgba(67, 181, 129, 0.4);
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+        }
+
+        .channel-info {
+            background: rgba(30, 58, 95, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--light-blue);
+        }
+
+        .channel-info p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 900px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 90px 20px 40px;
+            }
+
+            .main-title {
+                font-size: 32px;
+            }
+
+            .header-section {
+                padding: 40px 20px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .points-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-blue);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--light-blue);
+        }
+
+        .subsection-title {
+            font-size: 20px;
+            color: var(--light-blue);
+            margin: 30px 0 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .code-article {
+            background: rgba(30, 58, 95, 0.25);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .code-article h4 {
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .code-article p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .code-article .note {
+            color: var(--light-blue);
+            font-style: italic;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .exam-category {
+            margin-bottom: 35px;
+        }
+
+        .exam-category-title {
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-dark));
+            padding: 15px 22px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            font-size: 17px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid var(--light-blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="grid-overlay"></div>
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <button class="mobile-toggle" onclick="toggleSidebar()">
+        <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+    </button>
+
+    <div class="toast" id="toast">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        <span>Текст скопирован!</span>
+    </div>
+
+    <div class="container">
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14h-2v-4H6v-2h4V7h2v4h4v2h-4v4z"/></svg>
+                </div>
+                <div class="sidebar-title">Department DI</div>
+                <div class="sidebar-subtitle">EMS Division</div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">📋 Информация</div>
+                <a class="nav-item active" data-section="home">
+                    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                    <span>Главная</span>
+                </a>
+                <a class="nav-item" data-section="news">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12z"/></svg>
+                    <span>news-DI</span>
+                </a>
+                <a class="nav-item" data-section="forms">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                    <span>Готовые формы ответов</span>
+                </a>
+                <a class="nav-item" data-section="instructions">
+                    <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                    <span>Пошаговая инструкция</span>
+                </a>
+                <a class="nav-item" data-section="blat">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    <span>День блата</span>
+                </a>
+                <a class="nav-item" data-section="ethics">
+                    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+                    <span>Этический кодекс</span>
+                </a>
+                <a class="nav-item" data-section="exams">
+                    <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                    <span>Вопросы для экзаменов</span>
+                </a>
+                <a class="nav-item" data-section="duty">
+                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    <span>Дежурство</span>
+                </a>
+                <a class="nav-item" data-section="interview">
+                    <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3z"/></svg>
+                    <span>Инструктажи и собеседования</span>
+                </a>
+                <a class="nav-item" data-section="info">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <span>Информация об отделе</span>
+                </a>
+                <a class="nav-item" data-section="punishment">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9C4.63 15.55 4 13.85 4 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1C19.37 8.45 20 10.15 20 12c0 4.42-3.58 8-8 8z"/></svg>
+                    <span>Отработка выговора</span>
+                </a>
+                <a class="nav-item" data-section="promotion">
+                    <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                    <span>Система повышения</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">💬 Каналы</div>
+                <a class="nav-item" data-section="flood">
+                    <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                    <span>flood-di</span>
+                </a>
+                <a class="nav-item" data-section="floodHigh">
+                    <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg>
+                    <span>flood-high-di</span>
+                </a>
+                <a class="nav-item" data-section="reports">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H4.99c-1.11 0-1.98.89-1.98 2L3 19c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5c0-1.11-.9-2-2-2zm0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19v10z"/></svg>
+                    <span>собеседования-и-инструктажи</span>
+                </a>
+                <a class="nav-item" data-section="dutyChannel">
+                    <svg viewBox="0 0 24 24"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg>
+                    <span>дежурство</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">🔊 Голосовые</div>
+                <a class="nav-item" data-section="voice1">
+                    <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/></svg>
+                    <span>Voice high DI #1</span>
+                    <div class="voice-indicator"></div>
+                </a>
+                <a class="nav-item" data-section="voice2">
+                    <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/></svg>
+                    <span>Voice DI #1</span>
+                    <div class="voice-indicator"></div>
+                </a>
+                <a class="nav-item" data-section="voice3">
+                    <svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+                    <span>обзвон DI</span>
+                    <div class="voice-indicator"></div>
+                </a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <!-- HOME -->
+            <section class="content-section active" id="home">
+                <div class="glass-card header-section">
+                    <div class="header-badge">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14h-2v-4H6v-2h4V7h2v4h4v2h-4v4z"/></svg>
+                        <span>EMS Department</span>
+                    </div>
+                    <h1 class="main-title">Department of Internship</h1>
+                    <p class="subtitle">Подразделение, ответственное за организацию и управление программами стажировок для молодых специалистов в сфере медицины.</p>
+                </div>
+
+                <div class="glass-card">
+                    <h2 class="section-title">
+                        <span class="emoji">🤫</span>
+                        Чем занимается Department DI
+                    </h2>
+                    <ul class="styled-list">
+                        <li>
+                            <span class="icon">📋</span>
+                            <span class="text">Проведение собеседований для будущих высококвалифицированных сотрудников EMS</span>
+                        </li>
+                        <li>
+                            <span class="icon">✅</span>
+                            <span class="text">Тщательная проверка отчетов для поддержки интернов на пути к успеху</span>
+                        </li>
+                        <li>
+                            <span class="icon">🏥</span>
+                            <span class="text">Проведение медицинских инструктажей и экзаменов, открывающих двери в мир медицины</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card">
+                    <h2 class="section-title">
+                        <span class="emoji">📋</span>
+                        Условия для присоединения
+                    </h2>
+                    <div class="conditions-box">
+                        <div class="condition-item">
+                            <span class="emoji">🥇</span>
+                            <span class="text">Ранг 4 или выше</span>
+                        </div>
+                        <div class="condition-item">
+                            <span class="emoji">🛠️</span>
+                            <span class="text">Стабильный онлайн и активное участие в работе</span>
+                        </div>
+                        <div class="condition-item">
+                            <span class="emoji">💪</span>
+                            <span class="text">Желание работать и развиваться</span>
+                        </div>
+                        <div class="condition-item">
+                            <span class="emoji">🐘</span>
+                            <span class="text">Активность, честность и добросовестное отношение к обязанностям</span>
+                        </div>
+                        <div class="condition-item">
+                            <span class="emoji">😊</span>
+                            <span class="text">Отсутствие выговоров и позитивный настрой</span>
+                        </div>
+                    </div>
+                    <div class="dresscode-badge">
+                        <strong>Дресс-код отдела DI:</strong> серый верх, чёрный низ в соотношении 50 на 50
+                    </div>
+                </div>
+            </section>
+
+            <!-- NEWS -->
+            <section class="content-section" id="news">
+                <div class="glass-card">
+                    <h2 class="section-title">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/></svg>
+                        news-DI
+                    </h2>
+                    <div class="channel-info">
+                        <p>📰 Здесь публикуются новости нашего отдела. Следите за обновлениями!</p>
+                    </div>
+                    <div class="news-empty">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12zM6 10h2v2H6v-2zm0 4h8v2H6v-2zm10-4h2v6h-2v-6zm-4 0h2v2h-2v-2z"/></svg>
+                        <p style="font-size: 18px; margin-bottom: 10px;">Новостей пока нет</p>
+                        <p>Следите за обновлениями!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FORMS -->
+            <section class="content-section" id="forms">
+                <div class="glass-card">
+                    <h2 class="section-title">
+                        <span class="emoji">✍️</span>
+                        Готовые формы ответов
+                    </h2>
+                    <div class="channel-info">
+                        <p>📝 Все тексты можно скопировать для вставки в отчёт. Нажмите кнопку "Копировать" справа от текста.</p>
+                    </div>
+
+                    <h3 class="subsection-title">📗 Для проведения экзаменов:</h3>
+                    <div class="copy-block" id="copy1">доброе время суток. Заходите в ⁠Ожидание-экзамена, жду вас в течении 5-ти минут.<button class="copy-btn" onclick="copyText('copy1')"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>Копировать</button></div>
+                    
+                    <a href="https://discord.com/channels/1451227172042965157/1451337087348506754" target="_blank" class="styled-link">
+                        <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+                        Ожидание экзамена
+                    </a>
+
+                    <h3 class="subsection-title">📚 Для проверки отчётов:</h3>
+                    
+                    <div class="success-box">
+                        <h4>✅ Отчёт принят</h4>
+                        <div class="copy-block" id="copy2">**отчёт принят**.
+Дальше в https://discord.com/channels/1451227172042965157/1451227173905236012<button class="copy-btn" onclick="copyText('copy2')"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>Копировать</button></div>
+                    </div>
+
+                    <div class="warning-box">
+                        <h4>❌ Отчёт не принят</h4>
+                        <div class="copy-block" id="copy3">**отчёт не принят**. 
+**Причина** отказа:<button class="copy-btn" onclick="copyText('copy3')"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>Копировать</button></div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="info-box">
+                        <h4>❗ Важно!</h4>
+                        <p style="color: var(--text-secondary);">Обязательно упоминаем того, у кого принимаем экзамен/проверяем отчёт</p>
+                    </div>
+
+                    <h3 class="subsection-title">📌 Пример:</h3>
+                    <div class="copy-block" id="copy4">@D.H.DI | Alan Skyborn | 4596, доброе время суток. Заходите в ⁠⁠┃🔉・Ожидание-экзамена, жду вас в течении 5-ти минут.<button class="copy-btn" onclick="copyText('copy4')"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>Копировать</button></div>
+                </div>
+            </section>
+
+            <!-- INSTRUCTIONS -->
+            <section class="content-section" id="instructions">
+                <div class="glass-card">
+                    <h2 class="section-title">
+                        <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                        Пошаговая инструкция для проверки электронных заявлений
+                    </h2>
+
+                    <a href="https://docs.google.com/document/d/1572lB3iqR57S4khGIQyO8UY6uBcChbIsuzw7D_Jt0UM/edit?usp=sharing" target="_blank" class="styled-link">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6z"/></svg>
+                        Электронные заявки (Google Docs)
+                    </a>
+
+                    <h3 class="subsection-title">📌 Электронное заявление на трудоустройство в EMS</h3>
+                    
+                    <div class="info-card" style="margin-bottom: 20px;">
+                        <h4 style="margin-bottom: 15px;">Общая информация</h4>
+                        <ul class="styled-list">
+                            <li>
+                                <span class="icon">📡</span>
+                                <span class="text">Приём и проведение собеседований осуществляется только через государственные волны и электронные заявки</span>
+                            </li>
+                            <li>
+                                <span class="icon">📋</span>
+                                <span class="text">С информацией о гос. волнах можно ознакомиться в памятке DI</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="https://forum.majestic-rp.ru/threads/ems-zayavleniye-na-trudoustroistvo-v-emergency-medical-service-portland.2738175/" target="_blank" class="styled-link">
+                        <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7z"/></svg>
+                        Портал штата - Подача заявки
+                    </a>
+
+                    <h3 class="subsection-title">📝 Работа с заявками</h3>
+                    <ul class="styled-list">
+                        <li><span class="icon">👀</span><span class="text">При просмотре заявки ставим 👀 (глазки)</span></li>
+                        <li><span class="icon">✅</span><span class="text">Если назначена встреча — ставим ✅ (галочку)</span></li>
+                        <li><span class="icon">❌</span><span class="text">Если нет ответа более 5 часов — ставим ❌ (крестик)</span></li>
+                        <li><span class="icon">📝</span><span class="text">При отказе в трудоустройстве нужно в ветке указывать причину отказа</span></li>
+                    </ul>
+
+                    <h3 class="subsection-title">📋 Требования к кандидатам</h3>
+                    <ul class="styled-list">
+                        <li><span class="icon">🎂</span><span class="text">Возраст от 21 года</span></li>
+                        <li><span class="icon">📄</span><span class="text">Полный пакет документов (лицензии, действительные мед. справки, паспорт)</span></li>
+                        <li><span class="icon">⚖️</span><span class="text">Отсутствие судимостей</span></li>
+                    </ul>
+
+                    <div class="divider"></div>
+
+                    <h3 class="subsection-title">4. Ответ кандидату</h3>
+
+                    <div class="success-box">
+                        <h4>✅ В случае одобрения</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 15px;">Связываемся по телефону в игре. При отсутствии ответа — пишем в Discord:</p>
+                        <div class="copy-block" id="copy5">Здравствуйте!
+Ваше электронное заявление в ряды EMS одобрено.
+Приходите в любое удобное для вас время в больницу Los-Santos Emergency Medical Service в часы работы.
+
+Что от вас требуется?
+• Опрятный внешний вид;
+• Подготовить пакет документов (паспорт, водительское удостоверение, мед. карта, диплом о медицинском образовании).
+
+Рабочее время:
+• Будние дни: 12:00 - 22:00
+• Выходные: 12:00 - 21:00
+
+Если вы не успели или еще слишком рано, сотрудник имеет право отказать вам в собеседовании.<button class="copy-btn" onclick="copyText('copy5')"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>Копировать</button></div>
+                    </div>
+
+                    <div class="warning-box">
+                        <h4>❌ В случае отказа</h4>
+                        <div class="copy-block" id="copy6">Здравствуйте! 
+Ваше электронное заявление в ряды EMS отклонено.
+
+Причиной может являться:
+• Неверное заполнение электронного заявления;
+• Нахождение в ЧС;
+• Вы уже проходили сегодня собеседование (кд 24 часа).
+
+Убедительная просьба: перед повторным заполнением внимательно проверьте заявление.<button class="copy-btn" onclick="copyText('copy6')"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>Копировать</button></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLAT -->
+            <section class="content-section" id="blat">
+                <div class="glass-card">
+                    <h2 class="section-title">
+                        <span class="emoji">🎉</span>
+                        День блата
+                    </h2>
+
+                    <ul class="styled-list">
+                        <li><span class="icon">📋</span><span class="text">На день блата вы все также принимаете людей, но уведомляете их о дне блата и после принятия направляете в канал "запрос на блат"</span></li>
+                        <li><span class="icon">🚫</span><span class="text">Экзамены и отчеты на повышения вы не принимаете</span></li>
+                        <li><span class="icon">5️⃣</span><span class="text">Отписав запрос на блат и получив ранг "5" интерны получают роль "переаттестация"</span></li>
+                        <li><span class="icon">📝</span><span class="text">Вместо экзаменов и отчетов вы проверяете канал переаттестация</span></li>
+                        <li><span class="icon">✅</span><span class="text">Если тест правильный (не менее 70% правильных ответов), ставите галочку и отписываете по форме</span></li>
+                    </ul>
+
+                    <div class="info-box">
+                        <h4>⚠️ Примечание</h4>
+                        <p style="color: var(--text-secondary);">На протяжении всего дня блата мы не проверяем экзамены и отчеты. День блата длится ровно сутки.</p>
+                    </div>
+
+                    <h3 class="subsection-title">📡 Шаблон гос. волны для дня блата:</h3>
+                    <div class="copy-block" id="copy7">/gnews Уважаемые жители штата! Приглашаем Вас на День Открытых Дверей в Emergency Medical Service. Вас ждет дружный коллектив, очень высокая оплата труда и быстрый карьерный рост, различные конкурсы и мероприятия! Условия: проживать 1 год в штате, быть старше 21 лет, иметь действительные мед.справки и быть уволенным с работы. Помните, что именно Вы можете спасти чью-то жизнь! День открытых дверей пройдет на 2-м этаже восточной больницы Los Santos Hospital. С уважением, отдел DI. День открытых дверей будет до день.месяц.год<button class="copy-btn" onclick="copyText('copy7')"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>Копировать</button></div>
+                </div>
+            </section>
+
+            <!-- ETHICS -->
+            <section class="content-section" id="ethics">
+                <div class="glass-card">
+                    <h2 class="section-title">
+                        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+                        Этический кодекс
+                    </h2>
+
+                    <div class="code-article">
+                        <h4>📜 Статья 17</h4>
+                        <p>Прическа и борода государственного служащего должна быть аккуратной, отвечать требованиям гигиены и не мешать использованию средств индивидуальной защиты.</p>
+                    </div>
+
+                    <div class="code-article">
+                        <h4>📜 Статья 19</h4>
+                        <p>Государственному служащему при исполнении им должностных обязанностей запрещено ношение линз неестественных цветов, окрашивание волос в яркие или неестественные цвета, а также нанесение яркого и выделяющегося макияжа и (или) грима.</p>
+                        <p class="note">Примечание: Сотрудникам женского пола допускается нанесение неяркого макияжа (туши, помады и пудры).</p>
+                    </div>
+
+                    <div class="code-article">
+                        <h4>📜 Статья 21</h4>
+                        <p>Государственному служащему разрешено наличие татуировок, кроме татуировок, расположенных на голове, шее и кистях рук, а также татуировок на тему смерти, азартных игр, криминала.</p>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <h3 class="subsection-title">🚫 Запрещенные стрижки</h3>
+
+                    <div class="info-grid">
+                        <div class="image-placeholder">
+                            <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                            <p><strong>Запрещенные мужские стрижки</strong></p>
+                            <a href="https://drive.google.com/file/d/1xAgsniCK6ijrevJyx0YDSClz6xrWqbuy/view?usp=sharing" target="_blank">Открыть изображение →</a>
+                        </div>
+                        <div class="image-placeholder">
+                            <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                            <p><strong>Запрещенные женские стрижки</strong></p>
+                            <a href="https://drive.google.com/file/d/19-0zwoVJMcQ5ObDplmyfyHVTSrl3j1JP/view?usp=sharing" target="_blank">Открыть изображение →</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXAMS -->
+            <section class="content-section" id="exams">
+                <div class="glass-card">
+                    <h2 class="section-title">
+                        <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                        Вопросы для экзаменов
+                    </h2>
